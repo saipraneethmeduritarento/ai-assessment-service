@@ -367,9 +367,9 @@ def build_prompt(
     q_instructions = ""
     if question_type_counts.get('mcq', 0) > 0:
         count = question_type_counts['mcq']
-        q_instructions += f"\n     - {count} Multiple Choice Questions (MCQs)"
+        q_instructions += f"\n     - {count} Single selection MCQs"
     else:
-        q_instructions += "\n     - 0 Multiple Choice Questions (MCQs) [DO NOT GENERATE]"
+        q_instructions += "\n     - 0 Single selection MCQs [DO NOT GENERATE]"
 
     if question_type_counts.get('ftb', 0) > 0:
         count = question_type_counts['ftb']
@@ -385,9 +385,9 @@ def build_prompt(
 
     if question_type_counts.get('multichoice', 0) > 0:
         count = question_type_counts['multichoice']
-        q_instructions += f"\n     - {count} Multi-Choice Questions"
+        q_instructions += f"\n     - {count} Multiple selection MCQs"
     else:
-        q_instructions += "\n     - 0 Multi-Choice Questions [DO NOT GENERATE]"
+        q_instructions += "\n     - 0 Multiple selection MCQs [DO NOT GENERATE]"
         
     if question_type_counts.get('truefalse', 0) > 0:
         count = question_type_counts['truefalse']

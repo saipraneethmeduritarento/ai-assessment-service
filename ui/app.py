@@ -72,10 +72,10 @@ with tab_gen:
             
         st.markdown("#### Question Counts")
         c1, c2, c3, c4, c5 = st.columns(5)
-        mcq = c1.number_input("MCQ", 0, 20, 5)
+        mcq = c1.number_input("Single selection MCQs", 0, 20, 5)
         ftb = c2.number_input("FTB", 0, 20, 5)
         mtf = c3.number_input("MTF", 0, 20, 5)
-        multi = c4.number_input("Multi-Choice", 0, 20, 0)
+        multi = c4.number_input("Multiple selection MCQs", 0, 20, 0)
         tf  = c5.number_input("True/False", 0, 20, 0)
         
         st.markdown("#### Advanced Settings")
@@ -273,10 +273,10 @@ with tab_comp:
         
     st.markdown("#### Question Counts")
     c1, c2, c3, c4, c5 = st.columns(5)
-    cmcq = c1.number_input("MCQ", 0, 50, 10, key="cmcq")
+    cmcq = c1.number_input("Single selection MCQs", 0, 50, 10, key="cmcq")
     cftb = c2.number_input("FTB", 0, 50, 0, key="cftb")
     cmtf = c3.number_input("MTF", 0, 50, 0, key="cmtf")
-    cmulti = c4.number_input("Multi-Choice", 0, 50, 0, key="cmulti")
+    cmulti = c4.number_input("Multiple selection MCQs", 0, 50, 0, key="cmulti")
     ctf  = c5.number_input("True/False", 0, 50, 0, key="ctf")
     
     total_q = cmcq + cftb + cmtf + cmulti + ctf
@@ -422,11 +422,11 @@ with tab_view:
                             updated_text = cols[0].text_area(f"Edit Text/Context", default_txt, key=f"qtxt_{qk}")
                             
                             # Restore Display of Options & Answers
-                            if q_type == "Multiple Choice Question":
+                            if q_type == "Single selection MCQs":
                                 for opt in q.get("options", []):
                                     st.write(f"- {opt.get('text', '')}")
                                 st.info(f"Answer: Option {q.get('correct_option_index')}")
-                            elif q_type == "Multi-Choice Question":
+                            elif q_type == "Multiple selection MCQs":
                                 for opt in q.get("options", []):
                                     st.write(f"- {opt.get('text', '')}")
                                 st.info(f"Correct Options: {q.get('correct_option_index')}")

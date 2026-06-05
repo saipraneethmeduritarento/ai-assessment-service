@@ -232,7 +232,7 @@ The generated assessment follows a strict schema enforced by the LLM.
     "blooms_taxonomy_mapping": {"Analyze": "40%", ...}
   },
   "questions": {
-    "Multiple Choice Question": [
+    "Single selection MCQs": [
       {
         "question_id": "UUID-1",
         "question_text": "...",

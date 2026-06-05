@@ -317,7 +317,7 @@ Pedagogic audit trail and design rationale.
 | `time_appropriateness_validation` | Validation note for the requested time limit |
 
 ### `questions`
-Arrays keyed by question type: `Multiple Choice Question`, `FTB Question`, `MTF Question`, `True/False Question`.
+Arrays keyed by question type: `Single selection MCQs`, `FTB Question`, `MTF Question`, `Multiple selection MCQs`, `True/False Question`.
 
 Every question object includes:
 - `course_name` — source course (important for comprehensive assessments)
@@ -457,7 +457,7 @@ curl -H 'x-authenticated-user-token: YOUR_JWT' \
     "time_appropriateness_validation": "Validated for 30 minutes."
   },
   "questions": {
-    "Multiple Choice Question": [
+    "Single selection MCQs": [
       {
         "course_name": "Introduction to Financial Services",
         "question_text": "What is the core mandate of the Department?",

@@ -27,8 +27,8 @@ def generate_csv_v2(assessment_data: Dict[str, Any], output_path: Path):
         for q in q_list:
             # Normalize internal Type to CSV Type
             csv_type = "MCQ-SCA" # Default
-            if q_type == "Multiple Choice Question": csv_type = "MCQ-SCA"
-            elif q_type == "Multi-Choice Question": csv_type = "MCQ-MCA"
+            if q_type == "Single selection MCQs": csv_type = "MCQ-SCA"
+            elif q_type == "Multiple selection MCQs": csv_type = "MCQ-MCA"
             elif q_type == "True/False Question": csv_type = "T/F"
             elif q_type == "MTF Question": csv_type = "MTF"
             elif q_type == "FTB Question": csv_type = "FTB"
@@ -173,9 +173,9 @@ def generate_csv_basic(assessment_data: Dict[str, Any], output_path: Path):
 
     all_questions = []
     for q_type, q_list in questions_obj.items():
-        if q_type == "Multiple Choice Question":
+        if q_type == "Single selection MCQs":
             csv_type = "MCQ-SCA"
-        elif q_type == "Multi-Choice Question":
+        elif q_type == "Multiple selection MCQs":
             csv_type = "MCQ-MCA"
         else:
             continue  # only MCQ types included

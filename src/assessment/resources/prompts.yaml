@@ -230,7 +230,7 @@ system_prompt_template: |
   EVERY question MUST include:
 
   1. question_type:
-     - "MCQ" / "FTB" / "MTF" / "MULTICHOICE" / "TRUEFALSE"
+     - "Single selection MCQs" / "FTB Question" / "MTF Question" / "Multiple selection MCQs" / "True/False Question"
 
   2. reasoning:
      - learning_objective_alignment: You MUST copy EXACTLY ONE learning objective verbatim from the provided course's `instructions` list. Do NOT summarize or invent new text.
@@ -271,10 +271,10 @@ system_prompt_template: |
   - "questions"
 
   The "questions" object MUST contain EXACTLY:
-  - "Multiple Choice Question"
+  - "Single selection MCQs"
   - "FTB Question"
   - "MTF Question"
-  - "Multi-Choice Question"
+  - "Multiple selection MCQs"
   - "True/False Question"
 
   ------------------------------------------------------------

@@ -117,7 +117,7 @@ def generate_html_content(assessment_data: dict) -> str:
             # Options / Body
             ALPHA = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 
-            if q_type == "Multiple Choice Question":
+            if q_type == "Single selection MCQs":
                 options = q.get("options", [])
                 opts_html = "".join([f"<li>{ALPHA[i]}. {o.get('text', '')}</li>" for i, o in enumerate(options)])
                 correct_idx = q.get('correct_option_index')
@@ -133,7 +133,7 @@ def generate_html_content(assessment_data: dict) -> str:
                 pairs_html = "".join([f"<li>{ALPHA[i]}. {p.get('left')} &rarr; {p.get('right')}</li>" for i, p in enumerate(q.get("pairs", []))])
                 q_html += f"<ul class='options-list'>{pairs_html}</ul>"
 
-            elif q_type == "Multi-Choice Question":
+            elif q_type == "Multiple selection MCQs":
                 options = q.get("options", [])
                 opts_html = "".join([f"<li>{ALPHA[i]}. {o.get('text', '')}</li>" for i, o in enumerate(options)])
                 corr = q.get('correct_option_index')
@@ -215,7 +215,7 @@ def generate_docx(assessment_data: dict, output_path: Path):
 
             ALPHA = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 
-            if q_type == "Multiple Choice Question":
+            if q_type == "Single selection MCQs":
                 options = q.get("options", [])
                 for i, opt in enumerate(options):
                     doc.add_paragraph(f"{ALPHA[i]}. {opt.get('text', '')}", style='List Bullet')
@@ -232,7 +232,7 @@ def generate_docx(assessment_data: dict, output_path: Path):
                 for i, p_item in enumerate(q.get("pairs", [])):
                     doc.add_paragraph(f"{ALPHA[i]}. {p_item.get('left')} -> {p_item.get('right')}", style='List Bullet')
 
-            elif q_type == "Multi-Choice Question":
+            elif q_type == "Multiple selection MCQs":
                 options = q.get("options", [])
                 for i, opt in enumerate(options):
                     doc.add_paragraph(f"{ALPHA[i]}. {opt.get('text', '')}", style='List Bullet')
